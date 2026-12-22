@@ -28,13 +28,19 @@ func _ready():
 		
 		if node.name == "Enemies":					#read the enemies
 			for enemy in node.get_children():
-				enemy.connect("position_changed", _on_enemy_position_changed)
-				enemy.connect("destroyed", _on_enemy_destroyed)
+				add_enemy(enemy)
+			node.child_entered_tree.connect(add_enemy)	#enemies that appear later
 		
 		if node.name == "Other":					#read the enemies
 			for other in node.get_children():
 				var other_dup = other.duplicate()
 				sub_viewport.add_child(other_dup)
+
+#gems are also added to the Enemies node, so check that it is an enemy
+func add_enemy(enemy):
+	if enemy.has_signal("position_changed"):
+		enemy.connect("position_changed", _on_enemy_position_changed)
+		enemy.connect("destroyed", _on_enemy_destroyed)
 
 func _process(delta):
 	$SubViewportContainer/SubViewport/Camera2D.position = player.position

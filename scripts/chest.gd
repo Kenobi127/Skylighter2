@@ -19,7 +19,7 @@ func _on_timer_timeout() -> void:
 		var gem = SceneManager.gem_scene.instantiate()
 		get_parent().add_child(gem)
 		gem.position = position + Vector2(randf_range(-3, 3), 0)
-		if gem_num>1:
+		if gem_num>0:
 			var rand_time = randf_range(0.3, 0.6)
 			$Timer.wait_time = rand_time
 			$Timer.start()

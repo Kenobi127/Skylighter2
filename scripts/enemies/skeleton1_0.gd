@@ -52,6 +52,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.y += gravity * delta
 		if position.y>1000:
+			emit_signal("destroyed", instance_id)	#so it is removed from the minimap
 			queue_free()
 	
 	if can_hurt:
@@ -138,5 +139,5 @@ func spawn_gem():
 	gem.position = position
 
 func play_walk_sound():
-	$SkeletonHurt.set_stream(walk_sounds[randi_range(0, 2)])
+	$SkeletonWalk.set_stream(walk_sounds[randi_range(0, 2)])
 	$SkeletonWalk.play()

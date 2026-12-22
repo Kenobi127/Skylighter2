@@ -10,11 +10,11 @@ config_version=5
 
 [application]
 
-config/name="Skylighter 2"
+config/name="Skylighter2"
 run/main_scene="res://scenes/menus/main.tscn"
 config/features=PackedStringArray("4.2", "GL Compatibility")
-config/icon="res://assets/icon/icon.svg"
-config/windows_native_icon="res://assets/icon/windows icon.ico"
+config/icon="res://assets/icon/icon.png"
+config/windows_native_icon="res://assets/icon/icon.ico"
 
 [audio]
 

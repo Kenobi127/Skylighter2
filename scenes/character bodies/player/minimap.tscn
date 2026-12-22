@@ -25,13 +25,13 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_fdmmu")
 modulate = Color(1, 1, 1, 0.588235)
 offset_left = 6.0
 offset_top = 17.0
-offset_right = 1926.0
-offset_bottom = 1097.0
-scale = Vector2(0.04, 0.04)
+offset_right = 486.0
+offset_bottom = 287.0
+scale = Vector2(0.16, 0.16)
 
 [node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
 handle_input_locally = false
-size = Vector2i(1920, 1080)
+size = Vector2i(480, 270)
 render_target_update_mode = 4
 
 [node name="PlayerPos" type="Sprite2D" parent="SubViewportContainer/SubViewport"]
@@ -43,4 +43,4 @@ frame = 1
 
 [node name="Camera2D" type="Camera2D" parent="SubViewportContainer/SubViewport"]
 offset = Vector2(2.08165e-12, -20)
-zoom = Vector2(2, 2)
+zoom = Vector2(0.5, 0.5)

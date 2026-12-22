@@ -36,6 +36,31 @@ func _ready() -> void:
 	win_screen = preload("res://scenes/menus/win.tscn").instantiate()
 	add_child(win_screen)
 	win_screen.hide()
+	
+	draw_effects_once()
+
+
+#the first time an effect is drawn the game freezes while its shader is prepared,
+#so draw all of them once behind the menu, before the level starts
+func draw_effects_once() -> void:
+	var layer = CanvasLayer.new()
+	layer.layer = -128	#the lowest layer, behind the menu background
+	add_child(layer)
+	
+	var gem_particles = gem_particles_scene.instantiate()
+	var dust = preload("res://scenes/character bodies/player/jump_particles.tscn").instantiate()
+	var skeleton = skeleton_scene.instantiate()
+	skeleton.process_mode = Node.PROCESS_MODE_DISABLED	#only draw it, don't move or attack
+	
+	for effect in [gem_particles, dust, skeleton]:
+		effect.position = Vector2(160, 90)	#center of the screen
+		layer.add_child(effect)
+	gem_particles.emitting = true
+	dust.emitting = true
+	
+	#wait until they were drawn and then remove them
+	await get_tree().create_timer(0.5).timeout
+	layer.queue_free()
 
 
 func _process(_delta: float) -> void:
